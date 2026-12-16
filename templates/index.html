@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="static/estilos.css">
+    <title>PetPals</title>
+</head>
+<body>
+    <video autoplay muted loop id="video-background">
+        <source src="static/background.mp4" type="video/mp4">
+        Tu Buscador no esta actualizado
+    </video>
+
+    <div id="content">
+        <h1>Bienvenido a PetPals Veterinaria</h1>
+        <p></p>
+    </div>
+
+    <!-- Primer combobox -->
+    <form method="post" action="{{ url_for('procesar_formulario') }}">
+        <label for="combo1">Selecciona tu rol:</label>
+        <select id="combo1" name="rol">
+            <option value="propietario">Propietario</option>
+            <option value="veterinario">Veterinario</option>
+            <option value="secretario">Secretario</option>
+        </select>
+
+    <br><br>
+
+    <!-- Segundo combobox -->
+    <label for="combo2">Selecciona tu provincia:</label>
+    <select id="combo2">
+        <option value="optionA">CABA</option>
+        <option value="optionB">AMBA</option>
+        <option value="optionC">SANTA FE</option>
+    </select>
+
+    <br><br>
+
+    <!-- Tercer combobox -->
+    <label for="combo3">Selecciona la veterinaria:</label>
+    <select id="combo3">
+        <option value="itemX">PetPals Moreno</option>
+        <option value="itemY">PetPals Merlo</option>
+        <option value="itemZ">PetPals Moron</option>
+    </select>
+
+    <form method="post" action="{{ url_for('procesar_formulario') }}">
+        <div class="button-container">
+            <button type="submit">Ingresar</button>
+        </div>
+    </form>
+
+</body>
+</html>

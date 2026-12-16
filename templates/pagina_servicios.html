@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="static/estilos_propietario.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <title>Servicios-PetPals</title>
+</head>
+<body>
+    <style>
+        body {
+            display: flex;
+            background-image: url("static/perritos.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 100vh;
+            margin: 0;
+            margin-right:0;
+        }
+        h4{
+            text-align: center;
+        }
+    </style>
+    <div id="sidebar">
+        <img src="" alt="foto perfil" srcset="">
+        <a href="{{ url_for('pagina_propietario') }}">Inicio</a>
+        <a href="{{ url_for('datos_personales') }}">Mis Datos</a>
+        <a href="{{ url_for('login') }}">Cerrar Sesión</a>
+    </div>
+    
+
+    <div id="content" onclick="toggleSidebar()">
+        <div class="navbar bg-success">
+            <span class="menu-icon" id="menuIcon">&#9776;</span>
+            <h1 style="text-align: left;">PetPals - Veterinaria</h1>
+            <form class="search-form d-flex" role="search">
+                <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Buscar</button>
+            </form>
+        </div>
+
+        <div>
+            <h4>¿Deseas Contratar un Servicio?</h4>
+            <div id="buttons-container" style="margin-top:60px;">
+                <a class="cube-button vacunacion" href="{{ url_for('pagina_baño') }}">
+                    <img src="{{ url_for('static', filename='banos.png') }}" alt="" srcset=""width="120" height="120">
+                    <span>Turnos para Baño</span>
+                </a>
+                <a class="cube-button servicios" href="{{ url_for('pagina_paseo') }}">
+                    <img src="{{ url_for('static', filename='paseo.png') }}" alt="" srcset=""width="120" height="120">
+                    <span>Turnos para contratar un Paseador</span>
+                </a>
+                <a class="cube-button internacion" href="{{ url_for('pagina_guarderia') }}">
+                    <img src="{{ url_for('static', filename='cuidado.png') }}" alt="" srcset=""width="120" height="120">
+                    <span>Guarderia</span>
+                </a>
+                <a class="cube-button vacunacion" href="{{ url_for('pagina_propietario') }}">
+                    <img src="{{ url_for('static', filename='menu.png') }}" alt="" srcset=""width="100" height="100">
+                    <span>Volver al Menú</span>
+                </a>
+            </div>
+                   
+        </div>
+    </div>
+    <footer class="bg-dark text-center text-white">
+        
+        <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+          © 2023 Copyright
+          <a class="text-white" href="https://mdbootstrap.com/%22%3EMDBootstrap.com"></a>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="static/estilos_propietario.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" type="text/css" href="static/estilos_propietario.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Oswald&display=swap" rel="stylesheet">
+    <title>Solicitud de Turnos-PetPals</title>
+</head>
+<body>
+
+    <style>
+        body {
+            background-image: url("static/simona.jpg");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+        }
+        h1 {
+            margin-bottom: 20px; 
+        }
+        .perfil-img {
+            width: 180px; 
+            height: 180px;
+            border-radius: 100%;
+            overflow: hidden;
+        }
+    </style>
+
+    <div id="sidebar">
+
+        <a href="{{ url_for('pagina_veterinario') }}">Inicio</a>
+        <a href="{{ url_for('datos_personales') }}">Mis Datos</a>
+        <a href="{{ url_for('login') }}">Cerrar Sesión</a>
+    </div>
+
+    <div id="content" onclick="toggleSidebar()">
+        <div class="navbar bg-success">
+            <span class="menu-icon" id="menuIcon">&#9776;</span>
+            <h5>PetPals - Veterinaria</h5>
+            <form class="search-form d-flex" role="search">
+                <input class="form-control" type="search" placeholder="Search" aria-label="Search">
+                <button class="btn btn-outline-success" type="submit">Buscar</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row mb-2 p-6">
+        <div class="col-md-4" style="margin-left: 150px;">
+            <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                <div class="col p-4 d-flex flex-column position-static">
+                    <h3 class="mb-0">Mis Mascotas</h3>
+                    {% if mascotas %}
+                    {% for mascota in mascotas %}
+                    <div class="col-md-7">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">Nombre: {{ mascota[1] }}</h5>
+                                <p class="card-text">Tipo: {{ mascota[2] }}</p>
+                                <p class="card-text">Raza: {{ mascota[3] }}</p>
+                                <div class="perfil-img">
+                                    <img src="{{ url_for('static', filename='pitbull-fido.jpg') }}" alt="Imagen de la mascota">
+                                </div>
+                               <!-- <div class="perfil-img">
+                                    {% for ruta_imagen in ruta_imagen_mascota %}
+                                        <img src="{{ url_for('static', filename=ruta_imagen) }}" alt="Imagen de mascota">
+                                    {% endfor %}
+                                    {% if not ruta_imagen_mascota %}
+                                        <p>No se encontraron imágenes.</p>
+                                    {% endif %}
+                                </div> -->                               
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <p>No tienes mascotas registradas.</p>
+                    {% endif %}
+                    {% if mensaje_resultado %}
+                    <div class="mensaje-resultado">
+                        {{ mensaje_resultado }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="p-4 d-flex flex-column position-static">
+                <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                    <div class="fechas_agenda">
+                        <h6>Fechas Agendadas</h6>
+                        {% if turnos %}
+                        <ul>
+                            {% for turno in turnos %}
+                            <li>Solicitó turno el día {{ turno[3] }} a las {{ turno[4] }}, se te informará si fue aceptado.</li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <p style="text-align: center; margin-left:15px;">No hay fechas agendadas actualmente.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                <div class="col p-5 d-flex flex-column position-static">
+                    <strong class="d-inline-block mb-2 text-success-emphasis">Solicitud de Turno</strong>
+                    <h3 class="mb-0">Formulario:</h3>
+                    <form id="formularioTurno" action="{{ url_for('pagina_vacunacion') }}" method="post">
+                        <div class="mb-1 text-body-secondary" style="font-size: 24px;">Selecciona tu mascota que solicita el turno:</div>
+                        <select name="id_mascota" class="form-select mb-2">
+                            {% for mascota in mascotas %}
+                            <option value="{{ mascota[0] }}">
+                                Nombre: {{ mascota[1] }} - Tipo: {{ mascota[2] }} - Raza: {{ mascota[3] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <div class="mb-1 text-body-secondary" style="font-size: 24px;">Selecciona el día en el calendario:
+                            <div id="calendar" style="margin-left:360px; margin-top:-30px;font-size: 12px;"></div>
+                        </div>
+                        <select name="dia" class="form-select mb-2" id="diaSelect"></select>
+                        <div class="mb-1 text-body-secondary" style="font-size: 24px;">Selecciona la hora disponible:</div>
+                        <select name="hora" class="form-select mb-2" id="horaSelect"></select>
+                        <div class="mb-1" style="font-size: 24px; color: black; margin-left:200px">Selecciona el veterinario que necesitas:</div>
+                        <select name="veterinario" class="form-select mb-2">
+                            {% for veterinario in veterinarios %}
+                            <option value="{{ veterinario[1] }}">
+                                {{ veterinario[1] }} - {{ veterinario[2] }} - Matrícula: {{ veterinario[3] }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" class="btn btn-primary">Enviar Solicitud</button>
+                        <a href="{{ url_for('pagina_propietario') }}" class="btn btn-success">Volver al Menú</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        $(function() {
+            $("#calendar").datepicker({
+                dateFormat: "yy-mm-dd",
+                onSelect: function(dateText, inst) {
+                    var fechasOcupadas = ["2023-11-25", "2023-11-27"];
+                    var fechasDisponibles = ["2023-11-28", "2023-11-29", "2023-11-30", "2023-12-01"];
+                    var horasDisponibles = ["10:00", "11:00","11:00", "12:00", "13:00", "14:00", 
+                    "15:00","16:00", "17:00","18:00"];
+
+                    var fechasDisponiblesFiltradas = fechasDisponibles.filter(function(fecha) {
+                        return fechasOcupadas.indexOf(fecha) === -1;
+                    });
+
+                    var diaSelect = $("#diaSelect");
+                    diaSelect.empty();
+
+                    fechasDisponiblesFiltradas.forEach(function(fecha) {
+                        diaSelect.append($("<option>").text(fecha).val(fecha));
+                    });
+
+                    var horaSelect = $("#horaSelect");
+                    horaSelect.empty();
+                    horasDisponibles.forEach(function(hora) {
+                        horaSelect.append($("<option>").text(hora).val(hora));
+                    });
+                }
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

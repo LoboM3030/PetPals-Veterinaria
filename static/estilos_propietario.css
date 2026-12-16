@@ -1,0 +1,288 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column; 
+    background-color: #ffffff;
+    margin-right: 0 !important;
+}
+
+h2 {
+    margin-top:0px;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    padding-top: 60px;
+    padding-bottom: 20px;
+}
+
+h1{
+    text-align: left;
+}
+
+
+
+.navbar {
+    margin: 0px;                      /*REVISAR*/
+    margin-top: -20px;
+    margin-left: -20px;
+    margin-right:-20px;
+}
+
+.btn {
+    display: inline-block;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #16191b;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    
+    border: 1px solid transparent;
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    border-radius: 0.25rem;
+    transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+
+}
+
+
+
+#sidebar {
+    height: 100vh;
+    width: 250px;
+    position: fixed;
+    background-color: #333;
+    padding-top: 20px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    transform: translateX(-250px); 
+    transition: transform 0.3s ease-in-out;
+}
+
+#sidebar a {
+    padding: 15px 20px;
+    text-decoration: none;
+    font-size: 18px;
+    color: white;
+    display: block;
+    transition: 0.3s;
+}
+
+#sidebar a:hover {
+    background-color: #555;
+}
+
+#content {
+    flex: 1;
+    padding: 20px;
+    margin-left: 0; 
+    transition: margin-left 0.3s ease-in-out; 
+}
+
+.navbar {
+    background-color: #f8f9fa;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-form {
+    display: flex;
+}
+
+.search-form input {
+    margin-right: 10px;
+}
+
+.menu-icon {
+    cursor: pointer;
+    font-size: 24px;
+}
+
+#buttons-container {
+    display: flex;
+    justify-content: space-around; 
+    align-items: center; 
+    margin-top: 20px; 
+}
+
+.btn-outline-success {
+    color: #E91E63 !important;
+    border-color: #9C27B0 !important;
+    background-color: #2fbaf5 !important;
+    padding: 10px 20px; 
+    font-size: 16px; 
+    font-weight: bold; 
+    margin-right: 10px; 
+}
+
+.btn-outline-success:hover {
+    color: #FFFFFF !important;
+    background-color: #1a8cd9 !important; 
+    border-color: #18679c !important; 
+}
+
+
+.cube-button {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    background-color: #3498db;
+    border: none;
+    color: #fff;
+    text-align: center;
+    font-size: 30px;
+    cursor: pointer;
+    overflow: hidden;
+    perspective: 1000px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 10px;
+  }
+
+  .cube-button:hover {
+    background-color: #2980b9;
+  }
+
+  .cube-button span {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: center center;
+    transition: transform 0.3s ease-in-out;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cube-button.vacunacion {
+    background-color: #3498db;
+}
+
+.cube-button.vacunacion_veterinario {
+    background-color: #ee33b0;
+}
+
+.cube-button.cirugias {
+    background-color: #e74c3c;
+}
+
+.cube-button.turnos {
+    background-color: #2ecc71;
+}
+
+.cube-button.servicios {
+    background-color: #f39c12;
+}
+
+.cube-button.historias {
+    background-color: #0ca323;
+}
+
+.cube-button.internacion {
+    background-color: #9b59b6;
+}
+
+.cube-button.vacunacion:hover {
+    background-color: #2980b9;
+}
+
+.cube-button.cirugias:hover {
+    background-color: #c0392b;
+}
+
+.cube-button.turnos:hover {
+    background-color: #27ae60;
+}
+
+.cube-button.servicios:hover {
+    background-color: #d35400;
+}
+
+.cube-button.internacion:hover {
+    background-color: #8e44ad;
+}
+
+.cube-button.internacion:hover {
+    background-color: #dad3de;
+}
+
+.container_botones {
+    background-color: #dad3de;
+    margin-right: -5px;
+    margin-bottom: -5px;
+    padding: 10px ;
+    text-align: center;
+    
+}
+
+.imagenfoot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0px;
+    
+}
+
+#calendar {
+    display: flex;
+    flex-wrap: wrap;
+    
+}
+
+.day {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #ddd;
+    margin: 5px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.day.available {
+    background-color: #c8e6c9; 
+}
+
+.day.occupied {
+    background-color: #ffcdd2; 
+}
+
+.selected {
+    background-color: #81c784; 
+}
+
+
+.fechas_agenda {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom:90px;
+     
+}
+
+.mensaje-resultado{
+    font-size: x-large;
+    color: #c0392b;
+    text-align: center;
+    font-family: 'Libre Baskerville', serif;
+}
+
+
+select#campo_busqueda {
+    width: 150px; 
+}
+
+.button-historia{
+    margin-right:10px;
+
+}

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="static/estilos_propietario.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.10.2/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.min.js"></script>
+    <script
+        integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p"
+        crossorigin="anonymous"></script>
+    <title>Cirugias-PetPals</title>
+</head>
+
+<body>
+    <div id="sidebar">
+        <img src="" alt="foto perfil" srcset="">
+        <a href="{{ url_for('pagina_veterinario') }}">Inicio</a>
+        <a href="{{ url_for('visualizar_turnos_veterinario') }}">Turnos</a>
+        <a href="{{ url_for('login') }}">Cerrar Sesión</a>
+    </div>
+
+    <div id="content" onclick="toggleSidebar()">
+        <div class="navbar bg-success">
+            <span class="menu-icon" id="menuIcon">&#9776;</span>
+            <h5>PetPals - Veterinaria</h5>
+            <form class="search-form d-flex" role="search">
+                <input class="form-control" type="search" placeholder="Search" aria-label="Search"
+                    style="background-color:white;">
+                <button class="btn btn-outline-success" type="submit">Buscar</button>
+            </form>
+        </div>
+    </div>
+    <div class="row mb-2 p-6 ">
+        <div class="col-md-4" style="margin-left: 150px;">
+            <div
+                class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                <div class="col p-4 d-flex flex-column position-static" style="background-color: #f0f8ff78;">
+                    <h3 class="mb-0">Historias Clinicas:</h3>
+                    <ul>
+                        {% for historia in historias %}
+                            <li>
+                                <p>Historia Clinica:</p>
+                                Nombre Mascota: {{ historia[7] }}<br>
+                                Raza: {{ historia[8] }}<br>
+                                Tipo: {{ historia[9] }}<br>
+                                Fecha de Nacimiento: {{ historia[13] }}<br>
+                                Id_mascota: {{ historia[1] }}<br>
+                                Fecha_atencion: {{ historia[2] }}<br>
+                                Motivo: {{ historia[3] }}<br>
+                                Diagnostico: {{ historia[4] }}<br>
+                                Detalle: {{ historia[5] }}<br>
+                                
+                                <a href="#" class="btn btn-danger" data-bs-toggle="modal" 
+                                data-bs-target="#eliminarModal{{ historia[0] }}">Eliminar</a>
+                                <a href="#" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#editarModal{{ historia[0] }}">Actualizar</a>
+                            </li>
+                            <div class="modal fade" id="editarModal{{ historia[0] }}" tabindex="-1"
+                                aria-labelledby="editarModalLabel{{ historia[0] }}" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="editarModalLabel{{ historia[0] }}">Editar Historia Clinica</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <!-- Formulario de Edición -->
+                                            <form method="POST" action="{{ url_for('actualizar_historia_clinica', id_hitoria_clinica=historia[0]) }}">
+                                                <label for="id_mascota">id_mascota:</label>
+                                                <input type="text" name="id_mascota" value="{{ historia[1] }}" required>
+
+                                                <label for="fecha_atencion">fecha_atencion:</label>
+                                                <input type="date" name="fecha_atencion" value="{{ historia[2] }}" required>
+
+                                                <label for="motivo">motivo:</label>
+                                                <input type="text" name="motivo" value="{{ historia[3] }}" required>
+
+                                                <label for="diagnostico">diagnostico:</label>
+                                                <input type="text" name="diagnostico" value="{{ historia[4] }}" required>
+
+                                                <label for="detalle">detalle:</label>
+                                                <input type="text" name="detalle" value="{{ historia[5] }}" required>
+
+                                                <button type="submit" class="btn btn-primary">Actualizar historia clinica</button>
+                                            </form>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="modal fade" id="eliminarModal{{ historia[0] }}" tabindex="-1"
+                                aria-labelledby="eliminarModalLabel{{ historia[0] }}" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="eliminarModalLabel{{ historia[0] }}">Confirmar Eliminación</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            ¿Estás seguro de que deseas eliminar ?
+                                        </div>
+                                        <div class="modal-footer">
+                                            <form method="POST" action="{{ url_for('eliminar_historia_clinica', id_hitoria_clinica=historia[0]) }}">
+                                                <button type="submit" class="btn btn-danger">Sí, Eliminar</button>
+                                            </form>
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+
+            <div
+                class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                <div class="col p-5 d-flex flex-column position-static" style="background-color: #f0f8ff78;">
+                    <strong class="d-inline-block mb-2 text-success-emphasis">Seccion Cirugia e Internacion</strong>
+                    <div class="mb-3">
+                        <h3>Cirugías</h3>
+                        {% if cirugias %}
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Mascota</th>
+                                        <th>Nombre Mascota</th>
+                                        <th>ID Veterinario</th>
+                                        <th>Nombre Veterinario</th>
+                                        <th>Tipo de Operación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for cirugia in cirugias %}
+                                        <tr>
+                                            <td>{{ cirugia[0] }}</td>
+                                            <td>{{ cirugia[3] }}</td>
+                                            <td>{{ cirugia[1] }}</td>
+                                            <td>{{ cirugia[4] }}</td>
+                                            <td>{{ cirugia[2] }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <p>No hay información de cirugías para esta mascota.</p>
+                        {% endif %}
+                    </div>
+                    
+                   
+                    <button type="button" class="btn btn-secondary" data-bs-toggle="modal" data-bs-target="#modalAsignarCirugia">
+                        Asignar Una Cirugia
+                    </button>
+                    <div class="modal fade" id="modalAsignarCirugia" tabindex="-1" aria-labelledby="modalAsignarCirugiaLabel" aria-hidden="true">
+                        <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                            <h5 class="modal-title" id="modalAsignarCirugiaLabel">Asignar Cirugia</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+
+                            <form method="POST" action="{{ url_for('pagina_cirugias') }}">
+                                <div class="mb-3">
+                                    <label for="id_mascota" class="form-label">Mascota:</label>
+                                    <select name="id_mascota" class="form-control" required>
+                                        <option value="" selected>Selecciona una mascota</option>
+                                        {% for mascota in mascotas %}
+                                        <option value="{{ mascota[0] }}">- id_mascota: {{ mascota[0] }} - Nombre: {{ mascota[1] }} - Raza: {{ mascota[2] }} - Tipo: {{ mascota[3] }} - id_propietario: {{ mascota[9] }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="id_veterinario" class="form-label">Veterinario:</label>
+                                    <select name="id_veterinario" class="form-select mb-2" required>
+                                        <option value="" selected>Selecciona un veterinario</option>
+                                        {% for veterinario in veterinarios %}
+                                            <option value="{{ veterinario[0] }}">
+                                                -Nombre {{ veterinario[1] }} - especialidad: {{ veterinario[2] }} - Matrícula: {{ veterinario[3] }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="tipo_operacion" class="form-label">Tipo de Operacion:</label>
+                                    <input type="text" class="form-control" id="tipo_operacion" name="tipo_operacion" required>
+                                </div>
+                        
+                                <input type="hidden" name="id_mascota" value="{{ id_mascota }}">
+                                <button type="submit" class="btn btn-primary">Asignar Operacion</button>
+                            </form>
+                            </div>
+                            <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h3>Internacion</h3>
+                        {% if internaciones %}
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ID Internacion</th>
+                                        <th>Fecha</th>
+                                        <th>Motivo</th>
+                                        <th>Duracion</th>
+                                        <th>Estado de Solicitud</th>
+                                        <th>Mascota</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for internacion in internaciones %}
+                                        <!-- Contenido de la tabla -->
+                                        <tr>
+                                            <td>{{ internacion['id_internacion'] }}</td>
+                                            <td>{{ internacion['fecha'] }}</td>
+                                            <td>{{ internacion['motivo'] }}</td>
+                                            <td>{{ internacion['duracion'] }}</td>
+                                            <td>{{ internacion['estado_solicitud'] }}</td>
+                                            <td>{{ internacion['id_mascota'] }}</td>
+                        
+                                            <td>
+                                                <a href="{{ url_for('editar_internacion', id_internacion=internacion['id_internacion']) }}" 
+                                                class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal{{ internacion['id_internacion'] }}">
+                                                    Editar
+                                                </a>
+                                            </td>
+                                        </tr>
+                        
+                                        <!-- Modal -->
+                                        <div class="modal fade" id="exampleModal{{ internacion['id_internacion'] }}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <form method="POST" action="{{ url_for('editar_internacion', id_internacion=internacion['id_internacion']) }}">
+                                                            <label for="fecha">Fecha:</label>
+                                                            <input type="date" name="fecha" value="{{ internacion['fecha'] }}" required>
+                                                        
+                                                            <label for="motivo">Motivo:</label>
+                                                            <input type="text" name="motivo" value="{{ internacion['motivo'] }}" required>
+                                                        
+                                                            <label for="duracion">Duracion:</label>
+                                                            <input type="text" name="duracion" value="{{ internacion['duracion'] }}" required>
+                                                        
+                                                            <label for="estado_solicitud">Estado Solicitud:</label>
+                                                            <input type="text" name="estado_solicitud" value="{{ internacion['estado_solicitud'] }}" required>
+                                                        
+                                                            <label for="id_mascota">ID Mascota:</label>
+                                                            <input type="text" name="id_mascota" value="{{ internacion['id_mascota'] }}" required>
+                                                        
+                                                            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                                                        </form>
+                                                        
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        {% else %}
+                            <p>No hay información de internaciones para esta mascota.</p>
+                        {% endif %}
+                    </div>
+
+                    
+                </div>
+            </div>
+
+            <div
+                class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+                <div class="col p-5 d-flex flex-column position-static" style="background-color: #f0f8ff78;">
+                    <strong class="d-inline-block mb-2 text-success-emphasis"></strong>
+                    <h3 class="mb-0"></h3>
+                    <a href="{{ url_for('pagina_veterinario') }}" class="btn btn-success">Volver al Menú</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3"
+        crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+   
+
+    
+</body>
+
+</html>
